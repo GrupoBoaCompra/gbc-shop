@@ -1,0 +1,26 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GBC Shop — preço bom, provado no clique</title>
+<meta name="description" content="GBC Shop: buscador de ofertas com link patrocinado, mosaico por conta de origem e Radar no clique do produto.">
+<link rel="stylesheet" href="styles.css"></head><body>
+<header>
+ <a class="logo" href="./">GBC<i>.</i><small>SHOP · PONTO DE VENDA</small></a>
+ <form class="search" id="searchForm" role="search">
+  <input id="q" type="search" autocomplete="off" placeholder="Fareja um preço… ex.: geladeira, tênis, gato" aria-label="Buscar oferta">
+  <button type="submit">Buscar</button>
+ </form><span class="dot" aria-hidden="true"></span>
+</header>
+<div class="loading" id="loading" hidden aria-live="polite"><span class="spinner"></span><p id="loadingMsg">melhor oferta sendo encontrada…</p><small>segura aí, o farejo é rápido mas tem educação kk</small></div>
+<main>
+ <aside><h3>ORIGEM / CATEGORIA</h3><nav id="cats"></nav>
+ <p class="fine">Links patrocinados/afiliados. Preço pode mudar na loja; compra e pagamento sempre na loja oficial.</p></aside>
+ <section class="hero"><h1>Preço bom,<br>provado no clique.</h1>
+ <p>Busca, a gente fareja e devolve nosso link patrocinado. Clicou num produto, o Radar abre.</p>
+ <div class="mini75" id="mini75"></div></section>
+ <section class="result" id="result" hidden></section>
+ <section class="grid" id="grid" aria-live="polite"></section>
+</main>
+<footer>GBC Shop · GrupoBoaCompra · suporte: <a href="mailto:suporte.gbc@zohomail.com">suporte.gbc@zohomail.com</a></footer>
+<dialog id="radar"><button class="close" onclick="radar.close()" aria-label="Fechar">×</button>
+<span class="tag">RADAR · CLIQUE DO PRODUTO</span><div id="radarBody"></div></dialog>
+<script src="app.js"></script></body></html>
