@@ -6,24 +6,37 @@
 <meta name="description" content="GBC Shop: buscador de ofertas com link patrocinado, mosaico por conta de origem e Radar no clique do produto.">
 <style>
 *{box-sizing:border-box;margin:0;font-family:-apple-system,"SF Pro Display",Inter,system-ui,sans-serif}
+:root{--pad:clamp(16px,3vw,48px)}
 body{background:#f5f2ec;color:#141310}
-header{position:sticky;top:0;background:rgba(250,247,240,.86);backdrop-filter:blur(18px);border-bottom:1px solid #e6e0d2;padding:16px 28px;display:flex;gap:20px;align-items:center;z-index:5}
-.logo{font-weight:800;letter-spacing:-.04em;font-size:26px;color:inherit;text-decoration:none}.logo i{color:#ff3b1f;font-style:normal}
-.logo small{display:block;font-size:9px;letter-spacing:.35em;font-weight:600;color:#8a8272}
-.search{flex:1;display:flex;background:#fff;border:1px solid #e2dbca;border-radius:999px;padding:6px 6px 6px 22px;box-shadow:0 8px 30px rgba(60,50,20,.06)}
+/* Topo e conteúdo na MESMA grade: mesmo respiro lateral (--pad), largura
+   inteira do monitor. A busca nasce e termina alinhada com o mosaico. */
+header{position:sticky;top:0;background:rgba(250,247,240,.86);backdrop-filter:blur(18px);border-bottom:1px solid #e6e0d2;padding:16px var(--pad);display:flex;gap:14px;align-items:center;z-index:30}
+.search{flex:1;display:flex;background:#fff;border:1px solid #e2dbca;border-radius:999px;padding:6px 6px 6px 22px;box-shadow:0 8px 30px rgba(60,50,20,.06);min-width:0}
 .search input{flex:1;border:0;outline:0;font-size:16px;background:none;min-width:0}
 .search button{background:#141310;color:#fff;border:0;border-radius:999px;padding:12px 26px;font-weight:700;cursor:pointer}
+/* Menu = a bolinha vermelha ao lado da busca (sem logo no topo). */
+.menuDot{flex:none;width:52px;height:52px;border-radius:50%;border:1px solid #e2dbca;background:#fff;display:grid;place-content:center;cursor:pointer;transition:.2s;box-shadow:0 8px 30px rgba(60,50,20,.06)}
+.menuDot:hover{transform:scale(1.06)}
+.menuDot .dot{width:13px;height:13px;border-radius:50%;background:#ff3b1f;transition:.2s}
+.menuDot[aria-expanded="true"]{background:#141310;border-color:#141310}
+.menuDot[aria-expanded="true"] .dot{transform:scale(1.35)}
 .dot{width:9px;height:9px;border-radius:50%;background:#ff3b1f;flex:none}
-main{display:grid;grid-template-columns:210px 1fr;gap:28px;max-width:1280px;margin:auto;padding:30px 28px}
-aside h3{font-size:10px;letter-spacing:.3em;color:#8a8272;margin-bottom:14px}
-aside button{display:flex;justify-content:space-between;width:100%;background:none;border:0;padding:11px 14px;border-radius:14px;font-size:15px;font-weight:600;cursor:pointer;color:#4a463c}
-aside button.on{background:#141310;color:#fff}aside button:hover{background:#ece5d4}aside button.on:hover{background:#141310}
+main{display:grid;grid-template-columns:1fr;gap:28px;width:100%;padding:30px var(--pad) 10px}
+.backdrop{position:fixed;inset:0;background:rgba(20,18,12,.32);backdrop-filter:blur(4px);z-index:35}
+.backdrop[hidden]{display:none}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(320px,88vw);background:rgba(251,248,241,.97);backdrop-filter:blur(18px);border-left:1px solid #e6e0d2;box-shadow:-24px 0 60px rgba(60,50,20,.16);padding:22px;z-index:40;transform:translateX(105%);transition:transform .28s ease;overflow:auto}
+.drawer.open{transform:none}
+.drawerHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.drawer h3{font-size:10px;letter-spacing:.3em;color:#8a8272}
+.drawer button{display:flex;justify-content:space-between;width:100%;background:none;border:0;padding:11px 14px;border-radius:14px;font-size:15px;font-weight:600;cursor:pointer;color:#4a463c}
+.drawer nav button.on{background:#141310;color:#fff}.drawer nav button:hover{background:#ece5d4}.drawer nav button.on:hover{background:#141310}
+.drawer .close{width:36px;height:36px;padding:0;display:grid;place-content:center;background:#ece5d4;border-radius:50%;font-size:20px;flex:none}
 .fine{font-size:11px;color:#a39a86;margin-top:18px;line-height:1.6}
-.hero,.result,.grid{grid-column:2}.hero h1{font-size:52px;letter-spacing:-.05em;line-height:.98}.hero>p{color:#7a7362;margin-top:10px;font-size:17px}
+.hero h1{font-size:clamp(38px,4.2vw,64px);letter-spacing:-.05em;line-height:.98}.hero>p{color:#7a7362;margin-top:10px;font-size:17px}
 .mini75{margin-top:18px}
 .mini75btn{display:inline-flex;gap:9px;align-items:center;background:#fff;border:1px solid #e8e1cf;border-radius:999px;padding:10px 18px;font-size:13px;font-weight:800;cursor:pointer;color:#141310;transition:.2s}
 .mini75btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(60,50,20,.12)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
 .card{background:#fff;border:1px solid #e8e1cf;border-radius:26px;padding:16px;cursor:pointer;transition:.2s;text-align:left;width:100%}
 .card:hover{transform:translateY(-4px);box-shadow:0 20px 44px rgba(60,50,20,.12)}
 .card img{width:100%;height:190px;object-fit:cover;border-radius:18px;background:#efe8d8;margin-bottom:14px}
@@ -35,7 +48,7 @@ aside button.on{background:#141310;color:#fff}aside button:hover{background:#ece
 .result{background:#141310;color:#f5f2ec;border-radius:28px;padding:24px}.result h2{letter-spacing:-.03em;margin:6px 0}.result p{color:#cfc8b8;line-height:1.5}
 .result .pede{margin-top:14px;font-size:13px}.result .pede a{color:#f5f2ec;font-weight:700}
 .cta{display:inline-block;background:#ff3b1f;color:#fff;padding:14px 22px;border-radius:999px;text-decoration:none;font-weight:800;margin-top:16px}
-.loading{position:fixed;inset:0;background:rgba(245,242,236,.92);backdrop-filter:blur(10px);z-index:20;display:grid;place-content:center;text-align:center;gap:10px;padding:24px}
+.loading{position:fixed;inset:0;background:rgba(245,242,236,.92);backdrop-filter:blur(10px);z-index:50;display:grid;place-content:center;text-align:center;gap:10px;padding:24px}
 .loading[hidden]{display:none}.loading p{font-size:30px;font-weight:800;letter-spacing:-.04em}.loading small{color:#7a7362}
 .spinner{width:46px;height:46px;border:5px solid #e2dbca;border-top-color:#ff3b1f;border-radius:50%;margin:auto;animation:s .8s linear infinite}@keyframes s{to{transform:rotate(360deg)}}
 dialog{border:0;border-radius:30px;padding:34px;max-width:560px;width:92vw;background:#fbf8f1;margin:auto}
@@ -43,21 +56,22 @@ dialog::backdrop{background:rgba(20,18,12,.45);backdrop-filter:blur(6px)}dialog 
 dialog img{width:100%;height:260px;object-fit:cover;border-radius:20px}dialog table{width:100%;border-collapse:collapse;margin-top:14px}
 dialog td{padding:9px 4px;border-bottom:1px solid #e6e0d2}dialog td:last-child{text-align:right;font-weight:700}
 .close{float:right;border:0;background:#ece5d4;width:36px;height:36px;border-radius:50%;font-size:20px;cursor:pointer}
-footer{text-align:center;color:#8a8272;padding:30px;font-size:13px}footer a{color:inherit}
-@media(max-width:760px){main{grid-template-columns:1fr;padding:22px 16px}aside nav{display:flex;overflow:auto}aside button{width:auto;white-space:nowrap}.hero,.result,.grid{grid-column:1}.hero h1{font-size:38px}header{flex-wrap:wrap;padding:14px 16px}.search{order:3;flex-basis:100%}}
+footer{color:#8a8272;padding:30px var(--pad) 40px;font-size:13px}footer a{color:inherit}
+@media(max-width:760px){main{padding:22px var(--pad) 6px}.hero h1{font-size:38px}header{padding:14px var(--pad);gap:10px}.search{padding-left:16px}.search button{padding:12px 18px}.menuDot{width:48px;height:48px}.grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}}
 
 </style></head><body>
 <header>
- <a class="logo" href="./">GBC<i>.</i><small>SHOP · PONTO DE VENDA</small></a>
  <form class="search" id="searchForm" role="search">
   <input id="q" type="search" autocomplete="off" placeholder="Fareja um preço… ex.: geladeira, tênis, gato" aria-label="Buscar oferta">
   <button type="submit">Buscar</button>
- </form><span class="dot" aria-hidden="true"></span>
+ </form>
+ <button class="menuDot" id="menuBtn" type="button" aria-label="Abrir categorias" aria-expanded="false" aria-controls="menu" title="Categorias"><span class="dot" aria-hidden="true"></span></button>
 </header>
 <div class="loading" id="loading" hidden aria-live="polite"><span class="spinner"></span><p id="loadingMsg">melhor oferta sendo encontrada…</p><small>segura aí, o farejo é rápido mas tem educação kk</small></div>
-<main>
- <aside><h3>CATEGORIAS</h3><nav id="cats"></nav>
+<div class="backdrop" id="backdrop" hidden></div>
+<aside class="drawer" id="menu" aria-hidden="true"><div class="drawerHead"><h3>CATEGORIAS</h3><button class="close" id="menuClose" type="button" aria-label="Fechar categorias">×</button></div><nav id="cats"></nav>
  <p class="fine">Links patrocinados/afiliados. Preço pode mudar na loja; compra e pagamento sempre na loja oficial. Busca sem match vira pedido de garimpo (só o termo, sem seus dados).</p></aside>
+<main>
  <section class="hero"><h1>Preço bom,<br>provado no clique.</h1>
  <p>Busca, a gente fareja e devolve nosso link patrocinado. Clicou num produto, o Radar abre.</p>
  <div class="mini75" id="mini75"></div></section>
@@ -112,7 +126,7 @@ function card(p){const i=P.indexOf(p),off=p.was?Math.round(100-p.price/p.was*100
  <span class="tag">${p.origin.toUpperCase()} · ${p.store.toUpperCase()}</span><h4>${p.name}</h4>
  <p class="desc">${p.desc||""}</p>${p.was?`<span class="de">${R(p.was)}</span> <span class="off">-${off}%</span>`:""}
  ${priceHTML(p)}<p class="src">link patrocinado · clique = Radar</p></button>`}
-function draw(){$("cats").innerHTML=CATS.map(c=>`<button class="${c===cur?"on":""}" onclick="cur='${c}';draw()">${c}<span>›</span></button>`).join("");
+function draw(){$("cats").innerHTML=CATS.map(c=>`<button class="${c===cur?"on":""}" onclick="cur='${c}';draw();fecharMenu()">${c}<span>›</span></button>`).join("");
  const list=P.filter(p=>cur==="Geral"||p.origin===cur||
    (cur==="Pet"&&/\b(pet|gatos?|cachorros?|comedouro)\b/.test(norm(p.name+" "+p.desc))));
  $("grid").innerHTML=list.map(card).join("")||"<p>Nada aqui ainda — garimpo rodando.</p>";
@@ -140,6 +154,17 @@ async function buscar(q){q=q.trim();if(!q)return;
  ${r.type==="busca"?`<p class="pede">quer que a gente garimpe e te mande o melhor? <a href="mailto:suporte.gbc@zohomail.com?subject=${encodeURIComponent("Garimpo GBC: "+q)}&body=${encodeURIComponent("Oi! Procurei \""+q+"\" no GBC Shop. Me manda a melhor oferta?")}">pede aqui →</a></p>`:""}`;
  if(r.closest.length)$("grid").innerHTML=r.closest.map(card).join("");else draw();
  res.scrollIntoView({behavior:"smooth"})}
+// Menu de categorias = bolinha vermelha ao lado da busca (drawer lateral).
+function fecharMenu(){$("menu").classList.remove("open");$("menu").setAttribute("aria-hidden","true");
+ $("backdrop").hidden=true;$("menuBtn").setAttribute("aria-expanded","false");
+ $("menuBtn").setAttribute("aria-label","Abrir categorias")}
+function abrirMenu(){$("menu").classList.add("open");$("menu").setAttribute("aria-hidden","false");
+ $("backdrop").hidden=false;$("menuBtn").setAttribute("aria-expanded","true");
+ $("menuBtn").setAttribute("aria-label","Fechar categorias")}
+$("menuBtn").addEventListener("click",()=>$("menu").classList.contains("open")?fecharMenu():abrirMenu());
+$("menuClose").addEventListener("click",fecharMenu);
+$("backdrop").addEventListener("click",fecharMenu);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")fecharMenu()});
 $("searchForm").addEventListener("submit",e=>{e.preventDefault();buscar($("q").value)});
 P=PRODUCTS;draw();
 if(typeof module!=="undefined")module.exports={sponsoredSearch,score,MSGS,STOREFRONT,gerarLinkBusca,priceHTML,CATS,setP:d=>P=d};
