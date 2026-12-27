@@ -215,8 +215,7 @@ function card(p,compact=false,base=null){const i=P.indexOf(p),off=p.was?Math.rou
  return `<button class="card${compact?" compact":""}" onclick="abrir(${i})"><img src="${p.image}" alt="${esc(p.name)}" loading="lazy">
  <span class="tag">${p.origin.toUpperCase()} · ${p.store.toUpperCase()}</span><h4>${esc(p.name)}</h4>
  ${compact?"":`<p class="desc">${esc(p.desc||"")}</p>`}${p.was?`<span class="de">${R(p.was)}</span> <span class="off">-${off}%</span>`:""}
- ${priceHTML(p)}${base&&p.price>base.price?`<p class="diff">+${R(p.price-base.price)} que o destaque</p>`:""}
- <p class="src">link patrocinado · clique = Radar</p></button>`}
+ ${priceHTML(p)}${base&&p.price>base.price?`<p class="diff">+${R(p.price-base.price)} que o destaque</p>`:""}</button>`}
 function mlCard(p,base){const off=p.was?Math.round(100-p.price/p.was*100):0;
  return `<a class="card compact mlCard" href="${p.url}" target="_blank" rel="sponsored nofollow noopener">
  <img src="${p.image}" alt="${esc(p.name)}" loading="lazy">
